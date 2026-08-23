@@ -1,0 +1,293 @@
+<app-hero />
+
+<main>
+    <!-- ============================================ ABOUT -->
+    <section class="band" id="signal">
+        <div class="shell">
+            <h2 class="eyebrow" [appReveal]="0">The short version</h2>
+
+            <div class="prose">
+                @for (para of about; track $index) {
+                    <p
+                        class="prose-para"
+                        [class.prose-para--lead]="$first"
+                        [appReveal]="$index * 90"
+                    >
+                        {{ para }}
+                    </p>
+                }
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================ WORK -->
+    <section class="band" id="work">
+        <div class="shell">
+            <p class="eyebrow" [appReveal]="0">Selected work</p>
+            <h2 class="band-title" [appReveal]="60">
+                Six things I built, and what they had to survive
+            </h2>
+            <p class="band-lede" [appReveal]="120">
+                All of it at JPMorganChase, all of it in production. Every
+                figure here is measured, not estimated.
+            </p>
+
+            <div class="clips">
+                @for (p of projects; track p.id) {
+                    <article
+                        class="clip"
+                        [class.clip--open]="openId() === p.id"
+                        [appReveal]="$index * 70"
+                    >
+                        <h3 class="clip-h">
+                            <button
+                                class="clip-head"
+                                type="button"
+                                (click)="toggleClip(p.id)"
+                                [attr.aria-expanded]="openId() === p.id"
+                                [attr.aria-controls]="'clip-' + p.id"
+                            >
+                                <span class="clip-period">{{ p.period }}</span>
+
+                                <span class="clip-main">
+                                    <span class="clip-title">{{
+                                        p.title
+                                    }}</span>
+                                    <span class="clip-role"
+                                        >{{ p.role }} · {{ p.org }}</span
+                                    >
+                                </span>
+
+                                <span class="clip-metric">
+                                    <span class="clip-metric-label">{{
+                                        p.metric.label
+                                    }}</span>
+                                    <span class="clip-metric-row">
+                                        @if (p.countTo) {
+                                            <span
+                                                class="measure-value"
+                                                [appCountUp]="p.countTo"
+                                                [suffix]="p.countSuffix ?? ''"
+                                                >{{ p.metric.value }}</span
+                                            >
+                                        } @else {
+                                            <span
+                                                class="measure-value measure-value--word"
+                                                >{{ p.metric.value }}</span
+                                            >
+                                        }
+                                    </span>
+                                    <span class="clip-metric-unit">{{
+                                        p.metric.unit
+                                    }}</span>
+                                </span>
+
+                                <span class="clip-toggle" aria-hidden="true">
+                                    <span></span>
+                                    <span></span>
+                                </span>
+                            </button>
+                        </h3>
+
+                        <div class="clip-drawer" [id]="'clip-' + p.id">
+                            <div class="clip-drawer-inner">
+                                <p class="clip-blurb">{{ p.blurb }}</p>
+                                <p class="clip-detail">{{ p.detail }}</p>
+                                <ul class="stack">
+                                    @for (s of p.stack; track s) {
+                                        <li class="chip">{{ s }}</li>
+                                    }
+                                </ul>
+                            </div>
+                        </div>
+                    </article>
+                }
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================ STACK -->
+    <section class="band" id="rack">
+        <div class="shell">
+            <p class="eyebrow" [appReveal]="0">Stack</p>
+            <h2 class="band-title" [appReveal]="60">
+                What I reach for, grouped by what it does
+            </h2>
+
+            <div class="rack">
+                @for (group of rack; track group.label) {
+                    <div class="rack-row" [appReveal]="$index * 70">
+                        <p class="rack-label">
+                            <span class="rack-jack"></span>
+                            {{ group.label }}
+                        </p>
+                        <ul class="rack-items">
+                            @for (item of group.items; track item) {
+                                <li class="chip">{{ item }}</li>
+                            }
+                        </ul>
+                    </div>
+                }
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================ ROUTE -->
+    <section class="band" id="route">
+        <div class="shell">
+            <p class="eyebrow" [appReveal]="0">Route</p>
+            <h2 class="band-title" [appReveal]="60">
+                Nine years, in the order they happened
+            </h2>
+
+            <ol class="route">
+                @for (entry of timeline; track entry.title) {
+                    <li
+                        class="stop"
+                        [class.stop--current]="entry.state === 'current'"
+                        [class.stop--next]="entry.state === 'next'"
+                        [appReveal]="$index * 80"
+                    >
+                        <p class="stop-years">
+                            <span>{{ entry.from }}</span>
+                            @if (entry.to) {
+                                <span class="stop-dash">—</span>
+                                <span>{{ entry.to }}</span>
+                            }
+                        </p>
+
+                        <div class="stop-body">
+                            <h3 class="stop-title">{{ entry.title }}</h3>
+                            <p class="stop-place">{{ entry.place }}</p>
+                            @if (entry.result) {
+                                <p class="stop-result">{{ entry.result }}</p>
+                            }
+                            <ul class="stop-notes">
+                                @for (note of entry.notes; track note) {
+                                    <li>{{ note }}</li>
+                                }
+                            </ul>
+                        </div>
+                    </li>
+                }
+            </ol>
+        </div>
+    </section>
+
+    <!-- ============================================ OFF THE CLOCK -->
+    <section class="band" id="frequencies">
+        <div class="shell">
+            <p class="eyebrow" [appReveal]="0">Off the clock</p>
+            <h2 class="band-title" [appReveal]="60">Other frequencies</h2>
+            <p class="band-lede" [appReveal]="120">
+                Eleven years of playing, and three Grade 8s. Pick one and the
+                score at the top of this page will sing in that voice.
+            </p>
+
+            <div class="instruments">
+                @for (inst of instruments; track inst.id) {
+                    <button
+                        type="button"
+                        class="instrument"
+                        [class.instrument--on]="engine.timbre() === inst.id"
+                        [class.instrument--playing]="
+                            engine.timbre() === inst.id && engine.playing()
+                        "
+                        [appReveal]="$index * 80"
+                        (click)="audition(inst.id)"
+                    >
+                        <span class="instrument-grade">{{ inst.grade }}</span>
+                        <span class="instrument-name">{{ inst.name }}</span>
+                        <span class="instrument-note">{{ inst.note }}</span>
+                        <span class="instrument-action">
+                            <span class="bars" aria-hidden="true">
+                                <i></i><i></i><i></i><i></i>
+                            </span>
+                            {{
+                                engine.timbre() === inst.id && engine.playing()
+                                    ? 'Playing'
+                                    : 'Hear it'
+                            }}
+                        </span>
+                    </button>
+                }
+            </div>
+
+            <div class="asides">
+                @for (aside of asides; track aside.title) {
+                    <article class="aside" [appReveal]="$index * 80">
+                        <p class="aside-tag">{{ aside.tag }}</p>
+                        <h3 class="aside-title">{{ aside.title }}</h3>
+                        <p class="aside-body">{{ aside.body }}</p>
+                    </article>
+                }
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================ CONTACT -->
+    <section class="band contact" id="contact">
+        <div class="shell">
+            <p class="eyebrow" [appReveal]="0">Contact</p>
+            <h2 class="contact-title" [appReveal]="60">
+                Tell me what you're building.
+            </h2>
+            <p class="band-lede" [appReveal]="100">
+                Open to conversations about platform and cloud engineering, and
+                to anything at the point where AI meets real infrastructure.
+            </p>
+
+            <a
+                class="contact-email"
+                [href]="'mailto:' + profile.email"
+                [appReveal]="140"
+                appMagnetic
+                [strength]="9"
+            >
+                {{ profile.email }}
+            </a>
+
+            <div class="contact-links" [appReveal]="200">
+                <a
+                    class="btn"
+                    [href]="'mailto:' + profile.email"
+                    appMagnetic
+                    [strength]="8"
+                >
+                    Send an email
+                </a>
+                <a
+                    class="btn btn--ghost"
+                    [href]="profile.linkedin"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    LinkedIn
+                </a>
+                <a
+                    class="btn btn--ghost"
+                    [href]="profile.github"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    GitHub
+                </a>
+                <a class="btn btn--ghost" [href]="profile.cv" download>
+                    Download CV
+                </a>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer class="footer">
+    <div class="shell footer-inner">
+        <p class="footer-line">
+            © {{ year }} {{ profile.firstName }} {{ profile.lastName }}
+        </p>
+        <p class="footer-line footer-colophon">
+            Angular · Web Audio · GitHub Pages · no trackers, no cookies
+        </p>
+        <a class="footer-line footer-top" href="#top">Back to top ↑</a>
+    </div>
+</footer>

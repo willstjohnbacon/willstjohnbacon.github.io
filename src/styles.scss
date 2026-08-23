@@ -1,0 +1,392 @@
+/* =============================================================
+   Brass & Signal — design system
+   Warm (brass) is the human. Cool (signal) is the machine.
+   Anything measured is rendered in signal. Nothing else is.
+   ============================================================= */
+
+:root {
+    /* ---- ground ---- */
+    --ink: #0b0a14;
+    --ink-raise: #14121f;
+    --ink-raise-2: #1b1828;
+    --ink-line: #272138;
+    --ink-line-soft: #1e1a2c;
+
+    /* ---- human ---- */
+    --brass: #e8b04b;
+    --brass-lit: #f7cd7c;
+    --brass-deep: #b8792a;
+
+    /* ---- machine ---- */
+    --signal: #5fe0ce;
+    --signal-deep: #2aa596;
+
+    /* ---- ambient only, never type ---- */
+    --violet: #7c5cff;
+
+    /* ---- text ---- */
+    --bone: #ede8de;
+    --bone-dim: #9c95ac;
+    /* Lifted to clear 4.5:1 on --ink; it carries most of the small mono type. */
+    --bone-faint: #837b96;
+
+    /* ---- type ---- */
+    --display: 'Syne', 'Trebuchet MS', sans-serif;
+    --body:
+        'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+
+    /* ---- rhythm ---- */
+    --rail: 76px;
+    --gutter: clamp(20px, 5vw, 72px);
+    --measure: 62ch;
+    --shell: 1240px;
+
+    /* ---- motion ---- */
+    --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+    --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    margin: 0;
+    background: var(--ink);
+    color: var(--bone);
+    font-family: var(--body);
+    font-size: 17px;
+    line-height: 1.65;
+    font-weight: 400;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+}
+
+h1,
+h2,
+h3,
+h4 {
+    font-family: var(--display);
+    font-weight: 800;
+    line-height: 0.98;
+    letter-spacing: -0.02em;
+    margin: 0;
+    text-wrap: balance;
+}
+
+p {
+    margin: 0;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button {
+    font: inherit;
+    color: inherit;
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+}
+
+::selection {
+    background: var(--brass);
+    color: var(--ink);
+}
+
+:focus-visible {
+    outline: 2px solid var(--signal);
+    outline-offset: 3px;
+    border-radius: 2px;
+}
+
+/* =============================================================
+   Layout primitives
+   ============================================================= */
+
+.shell {
+    width: 100%;
+    max-width: var(--shell);
+    margin: 0 auto;
+    padding-inline: var(--gutter);
+}
+
+.band {
+    position: relative;
+    padding-block: clamp(88px, 13vh, 168px);
+}
+
+.band--tight {
+    padding-block: clamp(64px, 9vh, 112px);
+}
+
+/* Section heading block: mono eyebrow, display title, hairline. */
+.eyebrow {
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.34em;
+    text-transform: uppercase;
+    color: var(--bone-faint);
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 26px;
+}
+
+.eyebrow::before {
+    content: '';
+    width: 22px;
+    height: 1px;
+    background: var(--brass);
+    flex: none;
+}
+
+.band-title {
+    font-size: clamp(1.85rem, 4vw, 3.05rem);
+    max-width: 20ch;
+}
+
+.band-lede {
+    margin-top: 22px;
+    max-width: 54ch;
+    color: var(--bone-dim);
+    font-size: clamp(1rem, 1.5vw, 1.15rem);
+}
+
+.hairline {
+    height: 1px;
+    background: linear-gradient(
+        90deg,
+        var(--ink-line) 0%,
+        var(--ink-line) 60%,
+        transparent 100%
+    );
+    border: 0;
+    margin: 0;
+}
+
+/* =============================================================
+   Type utilities
+   ============================================================= */
+
+.mono {
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--bone-faint);
+}
+
+/* Measured values only. This is the whole point of the colour rule. */
+.measure-value {
+    font-family: var(--display);
+    font-weight: 800;
+    color: var(--signal);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.02em;
+}
+
+.warm {
+    color: var(--brass);
+}
+
+/* =============================================================
+   Controls
+   ============================================================= */
+
+.btn {
+    --btn-fg: var(--ink);
+    --btn-bg: var(--brass);
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 11px;
+    padding: 14px 26px;
+    border-radius: 999px;
+    background: var(--btn-bg);
+    color: var(--btn-fg);
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    transition:
+        transform 0.4s var(--ease-out),
+        background 0.3s var(--ease),
+        box-shadow 0.4s var(--ease);
+    will-change: transform;
+}
+
+.btn:hover {
+    background: var(--brass-lit);
+    box-shadow:
+        0 0 0 1px rgba(232, 176, 75, 0.4),
+        0 14px 40px -12px rgba(232, 176, 75, 0.5);
+}
+
+.btn--ghost {
+    --btn-fg: var(--bone);
+    --btn-bg: transparent;
+    box-shadow: inset 0 0 0 1px var(--ink-line);
+}
+
+.btn--ghost:hover {
+    --btn-bg: transparent;
+    color: var(--brass);
+    box-shadow: inset 0 0 0 1px rgba(232, 176, 75, 0.5);
+}
+
+.chip {
+    display: inline-block;
+    padding: 5px 11px;
+    border-radius: 3px;
+    background: var(--ink-raise-2);
+    box-shadow: inset 0 0 0 1px var(--ink-line-soft);
+    font-family: var(--mono);
+    font-size: 10.5px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--bone-dim);
+    transition:
+        color 0.3s var(--ease),
+        box-shadow 0.3s var(--ease);
+}
+
+/* =============================================================
+   Atmosphere — one ambient wash, one grain layer. That is all.
+   ============================================================= */
+
+.atmosphere {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background:
+        radial-gradient(
+            720px 520px at 12% -4%,
+            rgba(124, 92, 255, 0.17),
+            transparent 62%
+        ),
+        radial-gradient(
+            620px 460px at 92% 8%,
+            rgba(232, 176, 75, 0.1),
+            transparent 60%
+        ),
+        radial-gradient(
+            900px 700px at 50% 108%,
+            rgba(42, 165, 150, 0.09),
+            transparent 65%
+        );
+    animation: drift 26s var(--ease) infinite alternate;
+}
+
+@keyframes drift {
+    to {
+        transform: translate3d(-2.5%, 1.6%, 0) scale(1.09);
+    }
+}
+
+.grain {
+    position: fixed;
+    inset: -50%;
+    z-index: 1;
+    pointer-events: none;
+    opacity: 0.028;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E");
+    animation: shift 6s steps(5) infinite;
+}
+
+@keyframes shift {
+    0% {
+        transform: translate(0, 0);
+    }
+    25% {
+        transform: translate(-4%, 3%);
+    }
+    50% {
+        transform: translate(3%, -4%);
+    }
+    75% {
+        transform: translate(-3%, -2%);
+    }
+    100% {
+        transform: translate(0, 0);
+    }
+}
+
+/* =============================================================
+   Scroll reveal — driven by [appReveal]
+   ============================================================= */
+
+[data-reveal] {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0);
+    transition:
+        opacity 0.85s var(--ease-out),
+        transform 0.85s var(--ease-out);
+    transition-delay: var(--reveal-delay, 0ms);
+}
+
+[data-reveal='in'] {
+    opacity: 1;
+    transform: none;
+}
+
+/* =============================================================
+   Quality floor
+   ============================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
+    }
+
+    [data-reveal] {
+        opacity: 1;
+        transform: none;
+    }
+
+    .grain,
+    .atmosphere {
+        animation: none;
+    }
+}
+
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--ink);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--ink-line);
+    border-radius: 99px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--brass-deep);
+}

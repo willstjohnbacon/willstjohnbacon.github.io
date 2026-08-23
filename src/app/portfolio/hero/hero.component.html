@@ -1,0 +1,116 @@
+<header class="hero" id="top">
+    <div class="shell hero-shell">
+        <p class="hero-eyebrow">
+            <span>{{ profile.role }}</span>
+            <span class="dot">·</span>
+            <span>{{ profile.org }}</span>
+            <span class="dot">·</span>
+            <span>{{ profile.location }}</span>
+        </p>
+
+        <h1 class="name">
+            @for (line of nameLines; track $index) {
+                <span class="name-line" [class.name-line--last]="!$first">
+                    @for (word of line; track $index) {
+                        <span class="word">
+                            @for (g of word.glyphs; track $index) {
+                                <span
+                                    class="char"
+                                    [style.animation-delay.ms]="g.delay"
+                                    >{{ g.ch }}</span
+                                >
+                            }
+                        </span>
+                    }
+                </span>
+            }
+        </h1>
+
+        <!-- The instrument. Silent until asked. -->
+        <section class="score" aria-label="Generative score">
+            <div class="scope">
+                <app-oscilloscope />
+            </div>
+
+            <div class="console">
+                <button
+                    class="btn play"
+                    appMagnetic
+                    [strength]="10"
+                    type="button"
+                    (click)="engine.toggle()"
+                    [attr.aria-pressed]="engine.playing()"
+                >
+                    <span
+                        class="glyph"
+                        [class.glyph--on]="engine.playing()"
+                        aria-hidden="true"
+                    ></span>
+                    {{ engine.playing() ? 'Stop' : 'Play the score' }}
+                </button>
+
+                <div
+                    class="timbres"
+                    role="group"
+                    aria-label="Instrument voice"
+                >
+                    @for (t of timbres; track t.id) {
+                        <button
+                            type="button"
+                            class="timbre"
+                            [class.timbre--on]="engine.timbre() === t.id"
+                            [attr.aria-pressed]="engine.timbre() === t.id"
+                            (click)="engine.setTimbre(t.id)"
+                        >
+                            {{ t.short }}
+                        </button>
+                    }
+                </div>
+
+                <dl class="telemetry" aria-live="off">
+                    <div>
+                        <dt>Chord</dt>
+                        <dd>{{ engine.chordName() }}</dd>
+                    </div>
+                    <div>
+                        <dt>Tempo</dt>
+                        <dd>
+                            {{ engine.tempo }}<span class="unit">bpm</span>
+                        </dd>
+                    </div>
+                    <div class="telemetry-steps">
+                        <dt>Step</dt>
+                        <dd>
+                            @for (s of pips; track s) {
+                                <span
+                                    class="pip"
+                                    [class.pip--on]="
+                                        engine.step() === s && engine.playing()
+                                    "
+                                ></span>
+                            }
+                        </dd>
+                    </div>
+                </dl>
+            </div>
+
+            <p class="score-note">
+                Generative, never the same twice — and the three voices are the
+                three instruments I hold Grade 8 in. Starts muted.
+            </p>
+        </section>
+
+        <div class="hero-foot">
+            <p class="thesis">{{ profile.thesis }}</p>
+
+            <dl class="coordinates">
+                @for (c of coordinates; track c.label) {
+                    <div class="coordinate">
+                        <dt>{{ c.label }}</dt>
+                        <dd>{{ c.value }}</dd>
+                    </div>
+                }
+            </dl>
+        </div>
+    </div>
+</header>

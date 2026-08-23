@@ -1,0 +1,747 @@
+:host {
+    display: block;
+    position: relative;
+    z-index: 2;
+    padding-left: 0;
+}
+
+@media (min-width: 900px) {
+    :host {
+        padding-left: var(--rail);
+    }
+}
+
+/* ============================================================ ABOUT */
+
+.prose {
+    max-width: var(--measure);
+}
+
+.prose-para {
+    color: var(--bone-dim);
+    font-size: clamp(1rem, 1.45vw, 1.12rem);
+    line-height: 1.72;
+}
+
+.prose-para + .prose-para {
+    margin-top: 1.35em;
+}
+
+.prose-para--lead {
+    color: var(--bone);
+    font-size: clamp(1.15rem, 2.1vw, 1.5rem);
+    line-height: 1.55;
+}
+
+/* ============================================================ WORK */
+
+.clips {
+    margin-top: clamp(44px, 7vh, 76px);
+    border-top: 1px solid var(--ink-line-soft);
+}
+
+.clip {
+    position: relative;
+    border-bottom: 1px solid var(--ink-line-soft);
+}
+
+/* The brass edge marks the open track. */
+.clip::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: var(--brass);
+    transform: scaleY(0);
+    transform-origin: 50% 0;
+    transition: transform 0.5s var(--ease-out);
+}
+
+.clip--open::before {
+    transform: scaleY(1);
+}
+
+.clip-h {
+    margin: 0;
+    font: inherit;
+    letter-spacing: normal;
+}
+
+.clip-head {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+    width: 100%;
+    text-align: left;
+    padding: clamp(22px, 3.2vh, 32px) 0;
+    transition:
+        padding-left 0.45s var(--ease-out),
+        background 0.45s var(--ease);
+}
+
+.clip-head:hover {
+    background: linear-gradient(
+        90deg,
+        rgba(232, 176, 75, 0.05),
+        transparent 55%
+    );
+}
+
+.clip--open .clip-head,
+.clip-head:hover {
+    padding-left: 20px;
+}
+
+.clip-period {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--bone-faint);
+    padding-top: 6px;
+    transition: color 0.35s var(--ease);
+}
+
+.clip--open .clip-period {
+    color: var(--brass);
+}
+
+.clip-main {
+    display: block;
+    min-width: 0;
+}
+
+.clip-title {
+    display: block;
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: clamp(1.28rem, 2.5vw, 1.85rem);
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+    color: var(--bone);
+    transition: color 0.35s var(--ease);
+}
+
+.clip-head:hover .clip-title,
+.clip--open .clip-title {
+    color: var(--brass-lit);
+}
+
+.clip-role {
+    display: block;
+    margin-top: 7px;
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    color: var(--bone-faint);
+}
+
+.clip-blurb {
+    max-width: 54ch;
+    padding-left: 20px;
+    padding-bottom: 14px;
+    font-size: clamp(1rem, 1.6vw, 1.16rem);
+    line-height: 1.5;
+    color: var(--bone);
+    border-left: 1px solid var(--ink-line);
+}
+
+.clip-metric {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.clip-metric-label {
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--bone-faint);
+}
+
+.clip-metric-row .measure-value {
+    font-size: clamp(1.7rem, 3.4vw, 2.35rem);
+    line-height: 1;
+}
+
+.clip-metric-row .measure-value--word {
+    font-size: clamp(1.05rem, 1.9vw, 1.3rem);
+    line-height: 1.2;
+}
+
+.clip-metric-unit {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    letter-spacing: 0.1em;
+    color: var(--bone-dim);
+}
+
+/* Plus that becomes a minus. Rides the top-right corner until the layout
+   is wide enough to give it a column of its own. */
+.clip-toggle {
+    position: absolute;
+    top: clamp(24px, 3.4vh, 34px);
+    right: 0;
+    width: 15px;
+    height: 15px;
+    flex: none;
+}
+
+.clip-toggle span {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    background: var(--bone-faint);
+    transition:
+        transform 0.45s var(--ease-out),
+        background 0.35s var(--ease);
+}
+
+.clip-toggle span:last-child {
+    transform: rotate(90deg);
+}
+
+.clip--open .clip-toggle span {
+    background: var(--brass);
+}
+
+.clip--open .clip-toggle span:last-child {
+    transform: rotate(0deg);
+}
+
+/* Drawer: 0fr → 1fr animates to auto height without a magic number. */
+.clip-drawer {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.55s var(--ease-out);
+}
+
+.clip--open .clip-drawer {
+    grid-template-rows: 1fr;
+}
+
+.clip-drawer-inner {
+    overflow: hidden;
+    opacity: 0;
+    transition: opacity 0.4s var(--ease);
+}
+
+.clip--open .clip-drawer-inner {
+    opacity: 1;
+    transition-delay: 0.12s;
+}
+
+.clip-detail {
+    max-width: 62ch;
+    padding-left: 20px;
+    font-size: 15px;
+    line-height: 1.7;
+    color: var(--bone-dim);
+    border-left: 1px solid var(--ink-line);
+}
+
+.stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    list-style: none;
+    margin: 18px 0 30px;
+    padding: 0 0 0 20px;
+}
+
+.clip--open .stack .chip {
+    color: var(--bone);
+}
+
+@media (min-width: 860px) {
+    .clip-head {
+        grid-template-columns: 134px minmax(0, 1fr) 178px 20px;
+        gap: 26px;
+        align-items: start;
+    }
+
+    /* Must stay positioned: the strokes inside are absolute and take their
+       containing block from here, not from .clip-head. */
+    .clip-toggle {
+        position: relative;
+        top: auto;
+        right: auto;
+        margin-top: 8px;
+    }
+}
+
+/* ============================================================ STACK */
+
+.rack {
+    margin-top: clamp(40px, 6vh, 64px);
+}
+
+.rack-row {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+    padding: 24px 0;
+    border-top: 1px solid var(--ink-line-soft);
+}
+
+.rack-row:last-child {
+    border-bottom: 1px solid var(--ink-line-soft);
+}
+
+.rack-label {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--bone-dim);
+}
+
+.rack-jack {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    flex: none;
+    background: var(--ink-raise-2);
+    box-shadow:
+        inset 0 0 0 1px var(--ink-line),
+        0 0 0 3px var(--ink);
+    transition:
+        background 0.4s var(--ease),
+        box-shadow 0.4s var(--ease);
+}
+
+.rack-row:hover .rack-jack {
+    background: var(--brass);
+    box-shadow:
+        inset 0 0 0 1px var(--brass-deep),
+        0 0 0 3px var(--ink),
+        0 0 14px 2px rgba(232, 176, 75, 0.55);
+}
+
+.rack-items {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.rack-items .chip:hover {
+    color: var(--brass);
+    box-shadow: inset 0 0 0 1px rgba(232, 176, 75, 0.4);
+}
+
+@media (min-width: 780px) {
+    .rack-row {
+        grid-template-columns: 200px minmax(0, 1fr);
+        gap: 32px;
+        align-items: center;
+    }
+}
+
+/* ============================================================ ROUTE */
+
+.route {
+    list-style: none;
+    margin: clamp(40px, 6vh, 64px) 0 0;
+    padding: 0;
+}
+
+.stop {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+    padding: 0 0 44px 26px;
+    border-left: 1px solid var(--ink-line);
+}
+
+.stop:last-child {
+    padding-bottom: 0;
+    border-left-color: transparent;
+}
+
+.stop::before {
+    content: '';
+    position: absolute;
+    left: -5px;
+    top: 7px;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--ink);
+    box-shadow: inset 0 0 0 1px var(--bone-faint);
+}
+
+.stop--current::before {
+    background: var(--brass);
+    box-shadow:
+        0 0 0 4px rgba(232, 176, 75, 0.16),
+        0 0 16px 2px rgba(232, 176, 75, 0.6);
+}
+
+/* Not yet true, so it does not get a solid marker. */
+.stop--next::before {
+    background: var(--ink);
+    box-shadow: inset 0 0 0 1px var(--signal);
+}
+
+.stop--next {
+    border-left-style: dashed;
+    border-left-color: var(--ink-line);
+}
+
+.stop-years {
+    display: flex;
+    align-items: center;
+    align-self: start;
+    gap: 7px;
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--bone-faint);
+    padding-top: 3px;
+}
+
+.stop--current .stop-years {
+    color: var(--brass);
+}
+
+.stop--next .stop-years {
+    color: var(--signal);
+}
+
+.stop-dash {
+    color: var(--ink-line);
+}
+
+.stop-title {
+    font-size: clamp(1.15rem, 2.1vw, 1.5rem);
+    font-weight: 700;
+    line-height: 1.18;
+}
+
+.stop-place {
+    margin-top: 6px;
+    font-size: 14.5px;
+    color: var(--bone-dim);
+}
+
+.stop-result {
+    margin-top: 10px;
+    font-family: var(--mono);
+    font-size: 11.5px;
+    letter-spacing: 0.08em;
+    color: var(--brass);
+}
+
+.stop-notes {
+    margin: 13px 0 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.stop-notes li {
+    position: relative;
+    padding-left: 17px;
+    font-size: 14px;
+    color: var(--bone-faint);
+}
+
+.stop-notes li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.66em;
+    width: 8px;
+    height: 1px;
+    background: var(--ink-line);
+}
+
+@media (min-width: 780px) {
+    .stop {
+        grid-template-columns: 148px minmax(0, 1fr);
+        gap: 34px;
+        padding-left: 34px;
+    }
+
+    .stop-years {
+        padding-top: 5px;
+    }
+}
+
+/* ============================================================ OFF THE CLOCK */
+
+.instruments {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(248px, 1fr));
+    gap: 14px;
+    margin-top: clamp(40px, 6vh, 60px);
+}
+
+.instrument {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    text-align: left;
+    padding: 26px 24px 22px;
+    border-radius: 6px;
+    background: var(--ink-raise);
+    box-shadow: inset 0 0 0 1px var(--ink-line-soft);
+    transition:
+        transform 0.5s var(--ease-out),
+        box-shadow 0.45s var(--ease),
+        background 0.45s var(--ease);
+}
+
+.instrument:hover {
+    transform: translateY(-4px);
+    background: var(--ink-raise-2);
+    box-shadow: inset 0 0 0 1px rgba(232, 176, 75, 0.32);
+}
+
+.instrument--on {
+    background: var(--ink-raise-2);
+    box-shadow:
+        inset 0 0 0 1px rgba(232, 176, 75, 0.55),
+        0 18px 46px -22px rgba(232, 176, 75, 0.5);
+}
+
+.instrument-grade {
+    font-family: var(--mono);
+    font-size: 9.5px;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--bone-faint);
+}
+
+.instrument-name {
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: 1.65rem;
+    letter-spacing: -0.02em;
+    color: var(--brass);
+}
+
+.instrument-note {
+    font-size: 14px;
+    line-height: 1.62;
+    color: var(--bone-dim);
+}
+
+.instrument-action {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-top: 10px;
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--bone-faint);
+    transition: color 0.35s var(--ease);
+}
+
+.instrument:hover .instrument-action,
+.instrument--on .instrument-action {
+    color: var(--signal);
+}
+
+.bars {
+    display: flex;
+    align-items: flex-end;
+    gap: 2px;
+    height: 11px;
+}
+
+/* Idle: a static equaliser silhouette. Playing: it moves. */
+.bars i {
+    width: 2px;
+    background: currentColor;
+    border-radius: 1px;
+}
+
+.bars i:nth-child(1) {
+    height: 4px;
+}
+.bars i:nth-child(2) {
+    height: 9px;
+}
+.bars i:nth-child(3) {
+    height: 6px;
+}
+.bars i:nth-child(4) {
+    height: 11px;
+}
+
+.instrument--playing .bars i {
+    animation: bounce 0.9s var(--ease) infinite alternate;
+}
+
+.instrument--playing .bars i:nth-child(2) {
+    animation-delay: 0.15s;
+}
+.instrument--playing .bars i:nth-child(3) {
+    animation-delay: 0.3s;
+}
+.instrument--playing .bars i:nth-child(4) {
+    animation-delay: 0.45s;
+}
+
+@keyframes bounce {
+    from {
+        height: 3px;
+    }
+    to {
+        height: 11px;
+    }
+}
+
+.asides {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(268px, 1fr));
+    gap: clamp(26px, 4vw, 46px);
+    margin-top: clamp(52px, 8vh, 84px);
+}
+
+.aside {
+    padding-top: 22px;
+    border-top: 1px solid var(--ink-line);
+}
+
+.aside-tag {
+    font-family: var(--mono);
+    font-size: 9.5px;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--brass);
+    margin-bottom: 12px;
+}
+
+.aside-title {
+    font-size: 1.28rem;
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 11px;
+}
+
+.aside-body {
+    font-size: 14.5px;
+    line-height: 1.7;
+    color: var(--bone-dim);
+}
+
+/* ============================================================ CONTACT */
+
+.contact {
+    border-top: 1px solid var(--ink-line-soft);
+}
+
+.contact-title {
+    font-size: clamp(2rem, 5.2vw, 4rem);
+    max-width: 15ch;
+}
+
+.contact-email {
+    display: inline-block;
+    margin-top: clamp(34px, 5vh, 52px);
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: clamp(1.1rem, 3.4vw, 2.3rem);
+    letter-spacing: -0.02em;
+    color: var(--brass);
+    word-break: break-word;
+    background-image: linear-gradient(var(--brass), var(--brass));
+    background-repeat: no-repeat;
+    background-position: 0 100%;
+    background-size: 100% 1px;
+    transition:
+        color 0.35s var(--ease),
+        background-size 0.5s var(--ease-out);
+}
+
+.contact-email:hover {
+    color: var(--brass-lit);
+    background-size: 100% 2px;
+}
+
+.contact-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 11px;
+    margin-top: clamp(34px, 5vh, 48px);
+}
+
+/* ============================================================ FOOTER */
+
+.footer {
+    position: relative;
+    z-index: 2;
+    padding: 30px 0 38px;
+    border-top: 1px solid var(--ink-line-soft);
+}
+
+@media (min-width: 900px) {
+    .footer {
+        padding-left: var(--rail);
+    }
+}
+
+.footer-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.footer-line {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--bone-faint);
+}
+
+.footer-colophon {
+    order: 3;
+    flex-basis: 100%;
+    color: var(--bone-faint);
+}
+
+.footer-top {
+    transition: color 0.3s var(--ease);
+}
+
+.footer-top:hover {
+    color: var(--brass);
+}
+
+@media (min-width: 760px) {
+    .footer-colophon {
+        order: 0;
+        flex-basis: auto;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .instrument--on .bars i {
+        animation: none;
+        height: 7px;
+    }
+}
