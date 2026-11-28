@@ -266,3 +266,160 @@ export const ASIDES: { title: string; body: string; tag: string }[] = [
         body: 'Multiple bands and ensembles, and enough live performance that a room full of people is somewhere I am comfortable rather than nervous. It is the same skill as demoing software that might break.',
     },
 ];
+
+/* ------------------------------------------------------------------
+   Current apps — what is being built right now
+   ------------------------------------------------------------------ */
+
+export type AppId = 'senko' | 'financierge' | 'table-for-two';
+
+/**
+ * Deliberately a short list. Nothing is "released" or "beta" until the
+ * repository says so; every app below is still being built.
+ */
+export type AppStatus = 'in-development';
+
+export const APP_STATUS_LABELS: Record<AppStatus, string> = {
+    'in-development': 'In development',
+};
+
+export interface AppShowcase {
+    id: AppId;
+    name: string;
+    /** Where it runs, shown in the window's title bar. */
+    platform: string;
+    pitch: string;
+    status: AppStatus;
+    /** Three to five stack and feature tags. */
+    tags: string[];
+    /** Which hand-built illustration the card draws. */
+    visual: 'pnf' | 'ledger' | 'table';
+}
+
+export const APPS_SECTION = {
+    id: 'building',
+    eyebrow: 'Building now',
+    title: 'Three apps I am working on at the moment',
+    lede: 'Personal projects, all still in development. The repositories are private, so these are sketches rather than screenshots.',
+    roadmapTitle: 'Where each one is heading',
+    roadmapNote:
+        'Intentions, not promises. Taken from what each project is doing or has written down.',
+} as const;
+
+export const APPS: AppShowcase[] = [
+    {
+        id: 'senko',
+        name: 'Senko Analytics',
+        platform: 'macOS desktop',
+        pitch: 'A technical-analysis studio for the Mac, built around Point & Figure charts, price targets and a scanner.',
+        status: 'in-development',
+        tags: [
+            'Tauri v2',
+            'React + TypeScript',
+            'Lightweight Charts',
+            'Point & Figure engine',
+            'Scanner & alerts',
+        ],
+        visual: 'pnf',
+    },
+    {
+        id: 'financierge',
+        name: 'Financierge',
+        platform: 'macOS app + self-hosted API',
+        pitch: 'Statements in, a categorised ledger and net-worth history out. Self-hostable, with an optional AI butler.',
+        status: 'in-development',
+        tags: [
+            'Self-hosted',
+            'Tauri v2 desktop app',
+            'NestJS API',
+            'CSV · OFX · QIF import',
+            'Optional AI butler',
+        ],
+        visual: 'ledger',
+    },
+    {
+        id: 'table-for-two',
+        name: 'Table for Two',
+        platform: 'iOS · Android · web',
+        pitch: 'A cosy private tabletop lounge for couples: live or async turns, a 3D diorama table and a lifetime head-to-head record.',
+        status: 'in-development',
+        tags: [
+            'React Native',
+            'Babylon Native',
+            'Web client',
+            'Live or async play',
+            'Head-to-head record',
+        ],
+        visual: 'table',
+    },
+];
+
+export type RoadmapPhase = 'now' | 'next' | 'later';
+
+export interface RoadmapItem {
+    app: AppId;
+    text: string;
+}
+
+export interface RoadmapColumn {
+    phase: RoadmapPhase;
+    label: string;
+    items: RoadmapItem[];
+}
+
+export const ROADMAP: RoadmapColumn[] = [
+    {
+        phase: 'now',
+        label: 'Now',
+        items: [
+            {
+                app: 'senko',
+                text: 'Bar Replay with a paper-trade simulator, and chart grids that sync their crosshairs.',
+            },
+            {
+                app: 'financierge',
+                text: 'Read-only broker sync, and a first native Swift slice.',
+            },
+            {
+                app: 'table-for-two',
+                text: 'A Strategy pack: Chess, Shogi, Checkers and Mastermind, each with a bot to play.',
+            },
+        ],
+    },
+    {
+        phase: 'next',
+        label: 'Next',
+        items: [
+            {
+                app: 'senko',
+                text: 'Portfolio analytics: a correlation heatmap, plus currency and market exposure.',
+            },
+            {
+                app: 'financierge',
+                text: 'Hosting the API in the cloud, so nothing depends on one machine staying on.',
+            },
+            {
+                app: 'table-for-two',
+                text: 'A Card Classics pack of card games.',
+            },
+        ],
+    },
+    {
+        phase: 'later',
+        label: 'Later',
+        items: [
+            {
+                app: 'senko',
+                text: 'An iPhone and iPad companion on the same engine.',
+            },
+            {
+                app: 'financierge',
+                text: 'PDF statement import, and a phone app that works with no server.',
+            },
+            {
+                app: 'table-for-two',
+                text: 'Love vouchers, once a points system is designed for them.',
+            },
+        ],
+    },
+];

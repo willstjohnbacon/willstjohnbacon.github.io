@@ -13,12 +13,14 @@ import {
     RACK,
     TIMELINE,
 } from './content';
+import { AppsShowcaseComponent } from './apps-showcase.component';
 import { HeroComponent } from './hero/hero.component';
 
 @Component({
     selector: 'app-portfolio',
     imports: [
         HeroComponent,
+        AppsShowcaseComponent,
         RevealDirective,
         MagneticDirective,
         CountUpDirective,
