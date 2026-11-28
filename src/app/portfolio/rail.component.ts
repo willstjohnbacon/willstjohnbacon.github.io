@@ -17,6 +17,7 @@ const SECTIONS: { id: string; label: string }[] = [
     { id: 'top', label: 'Top' },
     { id: 'signal', label: 'About' },
     { id: 'work', label: 'Work' },
+    { id: 'building', label: 'Building' },
     { id: 'rack', label: 'Stack' },
     { id: 'route', label: 'Route' },
     { id: 'frequencies', label: 'Off the clock' },

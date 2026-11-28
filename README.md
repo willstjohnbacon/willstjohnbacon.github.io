@@ -43,7 +43,9 @@ src/app/
     hero/                      name, score, thesis
     oscilloscope.component.ts  canvas visualiser
     rail.component.ts          the scroll playhead
+    apps-showcase.component.*  "Building now": the current apps and the Now / Next / Later strip
     portfolio.component.*      all remaining sections
+e2e/                         Playwright tests, run against the built docs/
 public/                      copied to the site root at build time
 ```
 
@@ -69,7 +71,11 @@ earlier.
 npm install
 npm start          # http://localhost:4200
 npm test           # vitest
+npm run typecheck  # app and spec projects
+npm run test:e2e   # builds, then runs Playwright against docs/
 ```
+
+The first time, `npx playwright install chromium`.
 
 Angular 22 wants Node `^22.22.3 || ^24.15.0 || >=26`.
 
@@ -92,6 +98,13 @@ the link will start working. To change the path, edit `PROFILE.cv` in
 `content.ts`.
 
 ## Design notes
+
+The "Building now" section shows only the three apps chosen for public view.
+Their repositories are private, so the window pictures are hand-drawn SVG
+sketches, not screenshots, and the copy deliberately carries no links,
+hostnames or figures. Statuses and the Now / Next / Later items live in
+`content.ts` (`APPS`, `ROADMAP`) and are intentions, not promises. Nothing in
+that section is measured, so it uses no aqua.
 
 Warm is human, cool is machine. Brass (`#e8b04b`) marks anything to do with a
 person — names, headings, the instruments. Aqua (`#5fe0ce`) is reserved for

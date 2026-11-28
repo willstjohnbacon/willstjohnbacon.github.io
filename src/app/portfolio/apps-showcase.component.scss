@@ -1,0 +1,384 @@
+/*
+ * Colour rule, as everywhere else: brass is a person or a name, signal (aqua)
+ * is only for things that were measured. Nothing in this section is measured,
+ * so there is deliberately no aqua in it. The window sketches are drawn in
+ * neutrals, with brass only on the one thing a person chose or named.
+ */
+
+:host {
+    display: block;
+}
+
+/* ============================================================ CARDS */
+
+.apps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+    gap: clamp(22px, 3vw, 34px);
+    margin: clamp(44px, 7vh, 76px) 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.app {
+    display: flex;
+    min-width: 0;
+}
+
+.app-card {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-width: 0;
+    background: var(--ink-raise);
+    border: 1px solid var(--ink-line-soft);
+    border-radius: 8px;
+    overflow: hidden;
+    transition: border-color 0.35s var(--ease);
+}
+
+.app-card:hover {
+    border-color: rgba(232, 176, 75, 0.45);
+}
+
+.app-body {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    gap: 14px;
+    padding: 22px clamp(18px, 2.4vw, 26px) 26px;
+}
+
+.app-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px 14px;
+}
+
+.app-name {
+    font-size: clamp(1.28rem, 2.2vw, 1.55rem);
+    font-weight: 700;
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+    color: var(--brass-lit);
+}
+
+.app-pitch {
+    color: var(--bone-dim);
+    font-size: 15px;
+    line-height: 1.65;
+}
+
+.app-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: auto 0 0;
+    padding: 0;
+    padding-top: 6px;
+    list-style: none;
+}
+
+.status {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 4px 10px 4px 9px;
+    border-radius: 999px;
+    box-shadow: inset 0 0 0 1px rgba(232, 176, 75, 0.45);
+    font-family: var(--mono);
+    font-size: 10.5px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--brass-lit);
+    white-space: nowrap;
+}
+
+.status-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--brass);
+}
+
+/* ============================================================ WINDOW */
+
+.win {
+    background: var(--ink);
+    border-bottom: 1px solid var(--ink-line-soft);
+}
+
+.win-bar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 9px 14px;
+    background: var(--ink-raise-2);
+    border-bottom: 1px solid var(--ink-line-soft);
+}
+
+.win-dots {
+    display: inline-flex;
+    gap: 6px;
+}
+
+.win-dots i {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--ink-line);
+}
+
+.win-title {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--bone-faint);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    min-width: 0;
+}
+
+.win-art {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+/* Shared parts of the sketches. */
+.art-row {
+    fill: var(--ink-raise);
+    stroke: var(--ink-line-soft);
+    stroke-width: 1;
+}
+
+/* The one selected thing is a person's choice, so it is brass. */
+.art-row--on {
+    stroke: var(--brass-deep);
+}
+
+.art-bar {
+    fill: var(--ink-line);
+}
+
+.art-bar--strong {
+    fill: var(--bone-faint);
+}
+
+/* ---- Point & Figure ---- */
+
+.art-grid line {
+    stroke: var(--ink-line-soft);
+    stroke-width: 1;
+}
+
+.art-x {
+    fill: none;
+    stroke: var(--bone-dim);
+    stroke-width: 1.6;
+    stroke-linecap: round;
+}
+
+.art-o {
+    fill: none;
+    stroke: var(--bone-faint);
+    stroke-width: 1.6;
+}
+
+.art-trend {
+    stroke: var(--bone-faint);
+    stroke-width: 1.2;
+    stroke-dasharray: 4 4;
+}
+
+.art-target {
+    fill: none;
+    stroke: var(--bone-faint);
+    stroke-width: 1;
+    stroke-dasharray: 3 3;
+}
+
+/* ---- Ledger ---- */
+
+.art-area {
+    fill: var(--ink-raise-2);
+}
+
+.art-line {
+    fill: none;
+    stroke: var(--bone-dim);
+    stroke-width: 1.8;
+    stroke-linecap: round;
+}
+
+.art-in {
+    fill: var(--bone-faint);
+}
+
+.art-out {
+    fill: var(--ink-line);
+}
+
+.art-butler {
+    fill: var(--ink-raise);
+    stroke: var(--brass);
+    stroke-width: 1.5;
+}
+
+.art-bubble {
+    fill: var(--ink-raise-2);
+    stroke: var(--ink-line);
+}
+
+/* ---- Table ---- */
+
+.art-table {
+    fill: var(--ink-raise-2);
+    stroke: var(--ink-line);
+    stroke-width: 1.5;
+}
+
+.art-table-rim {
+    fill: var(--ink-raise);
+    stroke: var(--ink-line-soft);
+}
+
+.art-seat {
+    stroke-width: 1.5;
+    fill: var(--ink-raise);
+}
+
+.art-seat--a {
+    stroke: var(--brass);
+}
+
+.art-seat--b {
+    stroke: var(--bone-dim);
+}
+
+.art-die {
+    fill: var(--ink);
+    stroke: var(--bone-faint);
+    stroke-width: 1.4;
+}
+
+.art-pip {
+    fill: var(--bone-dim);
+}
+
+.art-record-bg {
+    fill: var(--ink-line-soft);
+}
+
+.art-record-a {
+    fill: var(--brass-deep);
+}
+
+.art-record-b {
+    fill: var(--bone-faint);
+}
+
+/* ============================================================ ROADMAP */
+
+.road {
+    margin-top: clamp(52px, 8vh, 88px);
+}
+
+.road-title {
+    font-size: clamp(1.25rem, 2.2vw, 1.6rem);
+    font-weight: 700;
+    line-height: 1.15;
+}
+
+.road-note {
+    margin-top: 8px;
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    color: var(--bone-faint);
+}
+
+.road-cols {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 28px;
+    margin-top: 30px;
+}
+
+.road-col {
+    position: relative;
+    min-width: 0;
+    padding-top: 22px;
+    border-top: 1px solid var(--ink-line);
+}
+
+.road-phase {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 18px;
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.26em;
+    text-transform: uppercase;
+    line-height: 1;
+    color: var(--bone);
+}
+
+/* Filled, hollow, dashed: how settled each phase is. */
+.road-node {
+    width: 9px;
+    height: 9px;
+    flex: none;
+    border-radius: 50%;
+    box-shadow: inset 0 0 0 1.5px var(--brass);
+}
+
+[data-phase='now'] .road-node {
+    background: var(--brass);
+}
+
+[data-phase='later'] .road-node {
+    box-shadow: none;
+    border: 1.5px dashed var(--brass-deep);
+}
+
+.road-items {
+    display: grid;
+    gap: 16px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.road-item {
+    display: grid;
+    gap: 3px;
+    min-width: 0;
+}
+
+.road-app {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--brass);
+}
+
+.road-text {
+    font-size: 14.5px;
+    line-height: 1.6;
+    color: var(--bone-dim);
+}
+
+@media (min-width: 900px) {
+    .road-cols {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: clamp(26px, 4vw, 46px);
+    }
+}

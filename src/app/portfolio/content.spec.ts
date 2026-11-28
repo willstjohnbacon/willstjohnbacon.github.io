@@ -1,6 +1,15 @@
 import { describe, expect, it } from 'vitest';
 
-import { INSTRUMENTS, PROJECTS, RACK, TIMELINE } from './content';
+import {
+    APPS,
+    APPS_SECTION,
+    APP_STATUS_LABELS,
+    INSTRUMENTS,
+    PROJECTS,
+    RACK,
+    ROADMAP,
+    TIMELINE,
+} from './content';
 
 describe('content', () => {
     it('gives every project a unique id', () => {
@@ -55,6 +64,80 @@ describe('content', () => {
     it('leaves no rack group empty', () => {
         for (const group of RACK) {
             expect(group.items.length, group.label).toBeGreaterThan(0);
+        }
+    });
+});
+
+describe('current apps content', () => {
+    it('shows exactly the three chosen apps, in order', () => {
+        expect(APPS.map((a) => a.id)).toEqual([
+            'senko',
+            'financierge',
+            'table-for-two',
+        ]);
+        expect(APPS.map((a) => a.name)).toEqual([
+            'Senko Analytics',
+            'Financierge',
+            'Table for Two',
+        ]);
+    });
+
+    it('gives every app a pitch, a known status and three to five tags', () => {
+        for (const app of APPS) {
+            expect(app.pitch, app.id).toBeTruthy();
+            expect(APP_STATUS_LABELS[app.status], app.id).toBeTruthy();
+            expect(app.tags.length, app.id).toBeGreaterThanOrEqual(3);
+            expect(app.tags.length, app.id).toBeLessThanOrEqual(5);
+            expect(new Set(app.tags).size, app.id).toBe(app.tags.length);
+        }
+    });
+
+    it('draws a different illustration for each app', () => {
+        expect(new Set(APPS.map((a) => a.visual)).size).toBe(APPS.length);
+    });
+
+    it('runs the roadmap Now, Next, Later with one item per app in each', () => {
+        expect(ROADMAP.map((c) => c.phase)).toEqual(['now', 'next', 'later']);
+        for (const column of ROADMAP) {
+            expect(
+                column.items.map((i) => i.app).sort(),
+                column.phase,
+            ).toEqual(APPS.map((a) => a.id).sort());
+            for (const item of column.items) {
+                expect(item.text, `${column.phase}/${item.app}`).toBeTruthy();
+            }
+        }
+    });
+
+    it('calls the roadmap intentions, not promises', () => {
+        expect(APPS_SECTION.roadmapNote).toMatch(/intentions, not promises/i);
+    });
+
+    it('keeps private apps, hostnames, links and addresses out of the copy', () => {
+        const copy = JSON.stringify({ APPS_SECTION, APPS, ROADMAP });
+        for (const banned of [
+            /cinder/i,
+            /larder/i,
+            /jarvis/i,
+            /\bnas\b/i,
+            /trading framework/i,
+            /https?:/i,
+            /\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}/,
+            /\.local\b|\.internal\b/i,
+            /[\w.]+@[\w.]+/,
+        ]) {
+            expect(copy).not.toMatch(banned);
+        }
+    });
+
+    it('invents no dates or metrics in the roadmap', () => {
+        for (const column of ROADMAP) {
+            for (const item of column.items) {
+                expect(item.text, item.app).not.toMatch(
+                    /\b20\d\d\b|\bQ[1-4]\b/,
+                );
+                expect(item.text, item.app).not.toMatch(/\d+\s?%/);
+            }
         }
     });
 });
